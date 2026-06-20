@@ -9,9 +9,9 @@
 - Canonical bash scaffold copied in (`up.sh`, `setup.sh`) plus `LICENSE`, `kiro.jpg`,
   `.gitignore`.
 - `etc/xdg/dolphinrc` — minimal default captured from a configured Plasma box:
-  `[MainWindow] MenuBar=Disabled` + `[KFileDialog Settings]` places-icon sizing.
-  Dropped `Version`/`ViewPropsTimestamp` (noise) and `[PreviewSettings]`
-  (environment-specific thumbnailer list).
+  `[General] ShowFullPathInTitlebar=true`, `[MainWindow] MenuBar=Disabled`, and
+  `[KFileDialog Settings]` places-icon sizing. Dropped `Version`/`ViewPropsTimestamp`
+  (noise) and `[PreviewSettings]` (environment-specific thumbnailer list).
 - Git initialised with the kirodubes SSH remote; repo created on GitHub.
 
 ### Technical Details
