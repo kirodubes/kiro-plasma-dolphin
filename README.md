@@ -17,8 +17,11 @@ to [kiro-plasma-system-settings](https://github.com/kirodubes/kiro-plasma-system
   default. KDE reads `/etc/xdg/dolphinrc` *beneath* each user's `~/.config/dolphinrc`,
   so the defaults apply to **every** user, are **never** overwritten (a user's own
   change is saved to their home and always wins), and uninstall cleanly. Only the
-  intentional keys are set (menubar hidden, places-panel icon size); everything else
-  falls back to Dolphin's own defaults.
+  intentional keys are set (menubar hidden, full path in titlebar, places-panel icon
+  size); everything else falls back to Dolphin's own defaults.
+- `etc/skel/.local/share/kxmlgui5/dolphin/dolphinui.rc` — the customised Dolphin
+  **toolbar** (adds an **Up** button and **Open Terminal Here**). This is per-user
+  KXMLGUI data, so it ships via `/etc/skel` (seeds new accounts) rather than `/etc/xdg`.
 - `setup.sh`, `up.sh` — standard Kiro bash scaffold (git identity + sync).
 
 ## Installation

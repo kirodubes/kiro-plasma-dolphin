@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.06.20 (toolbar)
+
+### What Changed
+- Captured the customised Dolphin **toolbar** from the box:
+  `etc/skel/.local/share/kxmlgui5/dolphin/dolphinui.rc` — adds an **Up** button
+  (`go_up`) and **Open Terminal Here** (`open_terminal_here`) to the main toolbar.
+- Ships via `/etc/skel` (KXMLGUI ui.rc is per-user data; the XDG cascade used for
+  `dolphinrc` doesn't apply to it). The package is now mixed-delivery:
+  `dolphinrc` → `/etc/xdg`, toolbar → `/etc/skel`. PKGBUILD unchanged (copies all of `etc/`).
+
+### Files Modified
+- etc/skel/.local/share/kxmlgui5/dolphin/dolphinui.rc (new)
+
 ## 2026.06.20
 
 ### What Changed

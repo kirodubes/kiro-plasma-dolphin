@@ -17,10 +17,14 @@ thumbnailers by default, so freezing the list is a footgun).
 
 ## Patterns & decisions
 
-- Delivery is `/etc/xdg/` (XDG cascade default layer), not `/etc/skel/` — applies to
-  all users, never overwritten, cleanly revertable. Verified on a Plasma 6 box that
-  `dolphinrc` is honored by the cascade (`kreadconfig6` sentinel test). See
-  [[kde-config-delivery-and-servicemenus]].
+- **Mixed delivery, by file type:**
+  - `dolphinrc` (KConfig) → `/etc/xdg/` (XDG cascade): all users, never overwritten,
+    cleanly revertable. Verified on a Plasma 6 box via `kreadconfig6` sentinel test.
+  - `dolphinui.rc` (KXMLGUI toolbar/menu, per-user *data*) → `/etc/skel/.local/share/
+    kxmlgui5/dolphin/`. The cascade doesn't serve KXMLGUI ui.rc files, so the toolbar
+    customisation seeds new accounts via skel. Note: Dolphin (KF6) on the box writes
+    this to the `kxmlgui5` dir, so we ship to that exact path. See
+    [[kde-config-delivery-and-servicemenus]].
 - Bash scripts follow the canonical Kiro template — see
   [up.sh](/home/erik/Insync/Kiro/Kiro-HQ/up.sh) / [setup.sh](/home/erik/Insync/Kiro/Kiro-HQ/setup.sh).
 
